@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check a USDT TRC20 transfer before you send it</title>
+  <meta name="description" content="Paste sender, receiver and amount: is the address valid, frozen by Tether or empty, and how much TRX will the USDT (TRC-20) transfer burn? Free, no wallet, no key.">
+  <link rel="canonical" href="https://tronergy.github.io/usdt-transfer-check/">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a id="us" href="https://docs.tronergy.io/order?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=transfer_check" target="_blank" rel="noopener">Tronergy</a>
+      <a href="https://github.com/Tronergy/agent-skills" target="_blank" rel="noopener">Source and agent skill ↗</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Check a USDT transfer <span>on TRON (TRC-20)</span></h1>
+    <p class="lead">Check the addresses, balance and fee before you send.</p>
+    <div class="checker">
+      <form id="form">
+        <label>Sender address
+          <textarea id="from" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="T…" required></textarea>
+        </label>
+        <label>Receiver address
+          <textarea id="to" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="T…" required></textarea>
+        </label>
+        <label>Amount in USDT
+          <input id="amount" inputmode="decimal" autocomplete="off" placeholder="25.50" required>
+        </label>
+        <button id="check">Check the transfer</button>
+        <p>Public TRON nodes see both addresses. No private key or wallet connection needed.</p>
+      </form>
+      <section aria-labelledby="result-label">
+        <p id="result-label">Transfer check</p>
+        <div id="result" aria-live="polite" aria-atomic="true">
+          <p>Enter both addresses and the amount to see the result.</p>
+        </div>
+      </section>
+    </div>
+    <footer>Made by Tronergy, which sells TRON energy. This tool cannot send money.</footer>
+  </main>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
