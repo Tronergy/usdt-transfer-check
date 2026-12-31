@@ -45,6 +45,7 @@
   }
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none; }
 body {
   background: var(--bg);
   color: var(--text);
@@ -63,11 +64,12 @@ main { padding-block: 48px; }
 h1 { font-size: clamp(48px, 7vw, 112px); text-transform: uppercase; letter-spacing: -.02em; line-height: .88; }
 h1 span { color: var(--accent); display: block; }
 .lead { font-size: 22px; line-height: 1.45; margin: 20px 0 40px; }
+.lead a { color: var(--accent); }
 .checker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1.5px solid var(--text); }
 form, section { padding: 36px; }
-form, section, #result { display: flex; flex-direction: column; gap: 24px; }
+form, section, .result { display: flex; flex-direction: column; gap: 24px; }
 form { background: var(--paper); }
-label, #result-label { font: 12px var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+label, .result-label { font: 12px var(--mono); text-transform: uppercase; letter-spacing: .04em; }
 input, textarea {
   display: block;
   width: 100%;
@@ -81,7 +83,7 @@ input, textarea {
   font: 500 16px/1.45 var(--mono);
 }
 textarea { padding-block: 16px; height: 60px; resize: vertical; word-break: break-all; }
-button, #result a {
+button, .result a {
   font: 500 13px/1.35 var(--mono);
   text-transform: uppercase;
   letter-spacing: .02em;
@@ -97,13 +99,13 @@ button, #result a {
 button:disabled { cursor: wait; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 section { background: #121411; color: #e4e7e1; }
-#result-label { color: #8f8dff; }
-#result p { font-size: 18px; line-height: 1.5; }
-#result p:only-child { font-size: 20px; }
+.result-label { color: #8f8dff; }
+.result p { font-size: 18px; line-height: 1.5; }
+.result p:only-child { font-size: 20px; }
 h2 { font-size: clamp(34px, 3.6vw, 48px); line-height: 1.1; color: white; }
-#result a { display: inline-flex; align-items: center; justify-content: center; text-align: center; background: white; border-color: white; color: #121411; }
-#result a:focus-visible { outline: 3px solid #ff5a1f; }
-button:enabled:hover, #result a:hover { background: #2e2bf2; color: white; border-color: #2e2bf2; }
+.result a { display: inline-flex; align-items: center; justify-content: center; text-align: center; background: white; border-color: white; color: #121411; }
+.result a:focus-visible { outline: 3px solid #ff5a1f; }
+button:enabled:hover, .result a:hover { background: #2e2bf2; color: white; border-color: #2e2bf2; }
 form p, footer { font-size: 16px; line-height: 1.5; color: var(--secondary); }
 footer { margin-top: 24px; }
 @media (max-width: 1040px) { textarea { height: auto; } }
@@ -117,13 +119,24 @@ footer { margin-top: 24px; }
 @media (max-width: 430px) {
   header .wrap { gap: 8px; }
   h1 { font-size: clamp(37px, 10.5vw, 74px); }
-  form, section, #result { gap: 18px; }
+  form, section, .result { gap: 18px; }
   textarea { padding-block: 10px; }
 }
 @media (max-width: 370px) { #us { font-size: 24px; } }
 @media (prefers-reduced-motion: no-preference) {
-  button, #result a { transition: background-color .15s, color .15s, border-color .15s; }
+  button, .result a { transition: background-color .15s, color .15s, border-color .15s; }
 }
 dl > div { display: flex; justify-content: space-between; gap: 16px; padding-block: 12px; border-top: 1px solid #3a3e38; font-size: 17px; line-height: 1.4; }
 dt { color: #a9b0a6; }
 dd { font-weight: 600; text-align: right; }
+.result h3 { font-size: 20px; margin-top: 12px; }
+.result .hint { font-size: 16px; color: #a9b0a6; }
+.result .gateway { border-top: 1px solid #3a3e38; padding-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+.result .gateway h4 { display: flex; justify-content: space-between; gap: 16px; font-size: 17px; }
+.result .gateway h4 span { text-align: right; color: #8f8dff; }
+.result .gateway p { font-size: 16px; }
+.result .gateway a { display: inline; min-height: 0; padding: 0; border: 0; background: none; color: #8f8dff; font: 12px/1.8 var(--mono); text-transform: none; text-decoration: underline; margin-right: 18px; }
+.result .gateway a:hover { background: none; color: white; }
+#tx { height: auto; }
+.result dt.label { flex: none; }
+h1:lang(zh) { line-height: 1.1; }

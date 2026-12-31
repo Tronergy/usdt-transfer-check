@@ -15,9 +15,9 @@
       <a href="https://github.com/Tronergy/agent-skills" target="_blank" rel="noopener">Source and agent skill ↗</a>
     </div>
   </header>
-  <main class="wrap">
+  <main class="wrap" id="transfer">
     <h1>Check a USDT transfer <span>on TRON (TRC-20)</span></h1>
-    <p class="lead">Check the addresses, balance and fee before you send.</p>
+    <p class="lead">Check the addresses, balance and fee before you send. <a href="#payment">Already sent? Check if a payment arrived</a></p>
     <div class="checker">
       <form id="form">
         <label>Sender address
@@ -33,14 +33,36 @@
         <p>Public TRON nodes see both addresses. No private key or wallet connection needed.</p>
       </form>
       <section aria-labelledby="result-label">
-        <p id="result-label">Transfer check</p>
-        <div id="result" aria-live="polite" aria-atomic="true">
+        <p id="result-label" class="result-label">Transfer check</p>
+        <div id="result" class="result" aria-live="polite" aria-atomic="true">
           <p>Enter both addresses and the amount to see the result.</p>
         </div>
       </section>
     </div>
     <footer>Made by Tronergy, which sells TRON energy. This tool cannot send money.</footer>
   </main>
+  <main class="wrap" id="payment-view" hidden>
+    <h1></h1>
+    <p class="lead"></p>
+    <div class="checker">
+      <form id="payment-form" novalidate>
+        <label><span id="tx-label"></span>
+          <textarea id="tx" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+        </label>
+        <label><span id="order-label"></span>
+          <input id="order" inputmode="decimal" autocomplete="off" placeholder="100">
+        </label>
+        <button id="payment-check"></button>
+        <p id="payment-privacy"></p>
+      </form>
+      <section aria-labelledby="payment-result-label">
+        <p id="payment-result-label" class="result-label"></p>
+        <div id="payment-result" class="result" aria-live="polite"></div>
+      </section>
+    </div>
+    <footer id="payment-footer"></footer>
+  </main>
   <script type="module" src="./app.mjs"></script>
+  <script type="module" src="./payment-app.mjs"></script>
 </body>
 </html>
