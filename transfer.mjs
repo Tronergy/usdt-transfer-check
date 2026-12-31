@@ -98,12 +98,16 @@ export async function checkTransfer({ from, to, amount, source = 'agent-skill' }
   if (burnSun !== null && trxSun !== null && trxSun < burnSun) problems.push(`The sender has ${trxSun / 1e6} TRX, and the transfer burns up to ${burnSun / 1e6} TRX now. It would fail and still cost TRX. Get energy or TRX first.`)
 
   let rent = null
-  if (energyBurn !== null && energyBurn > 0) {
+  // Energy helps only a transfer that can pass. The simulation does not notice a frozen receiver.
+  const canPass = simulated !== null && senderFrozen === 0n && receiverFrozen === 0n
+  if (canPass && energyBurn !== null && energyBurn > 0) {
     rent = await read('energy rental price', async () => {
       const size = energyNeeded <= 65_000 ? 65_000 : 131_000
       const response = await fetchImpl(RATE + size, { signal: AbortSignal.timeout(8_000) })
       const body = await response.json()
       if (!response.ok || body.ok !== true) throw new Error(`HTTP ${response.status}`)
+      // The payment for the rental can burn bandwidth too.
+      if (!(Number(body.priceTrx) * 1e6 + BANDWIDTH * 1000 < energyBurn)) return null
       return {
         seller: 'Tronergy (it wrote this script; other sellers have other prices)',
         energy: size,
